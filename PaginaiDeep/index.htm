@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    
+    <div id="view-counter" class="view-counter">
+        <i class="fas fa-eye"></i> Vistas: <span id="view-count">2,745</span>
+    </div>
+
+    <div id="loader-screen">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <p>¡Cargando Nivel! <span class="loading-dots"></span> 🕹️</p> 
+        </div>
+    </div>
+    <div class="background-animation"></div>
+    <div class="pixel-overlay"></div>
+
+    <div class="container animate-in">
+        <img src="iDeepvoid.jpg" alt="Avatar de iDeepVoid" class="profile-img glowing-border animate-avatar"> 
+
+        <h1 class="animate-text">iDeepVoid</h1> 
+        <p class="animate-text">¡Hola! 👾🎮✨</p>
+
+        <div class="links-grid">
+            
+            <a href="https://www.youtube.com/@iDeepVoid" target="_blank" class="link-btn youtube animate-btn">
+                <i class="fab fa-youtube"></i> YouTube
+            </a>
+
+            <a href="https://www.twitch.tv/iDeepVoid" target="_blank" class="link-btn twitch animate-btn">
+                <i class="fab fa-twitch"></i> Twitch
+            </a>
+
+            <a href="https://www.tiktok.com/@iDeepVoid" target="_blank" class="link-btn tiktok animate-btn">
+                <i class="fab fa-tiktok"></i> TikTok
+            </a>
+
+            <a href="https://www.instagram.com/iDeepVoid" target="_blank" class="link-btn instagram animate-btn">
+                <i class="fab fa-instagram"></i> Instagram
+            </a>
+        </div>
+    </div>
+    
+    <p class="footer-credit">Creado por iDeepVoid</p>
+
+    <script>
+        // Tiempo de espera del loader en milisegundos (1.5 segundos)
+        const delayTime = 1500; 
+        
+        // 1. Ocultar la pantalla de carga inicial de la página
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader-screen');
+            loader.style.opacity = '0';
+            setTimeout(() => {
+                loader.style.display = 'none';
+            }, 300); 
+        });
+    
+        // 2. Lógica del Contador de Vistas y Redirección
+        document.addEventListener('DOMContentLoaded', () => {
+            let views = 2745; // ⭐ VALOR INICIAL DE VISTAS ⭐
+            const viewCountElement = document.getElementById('view-count');
+            // Nota: Aquí se seleccionan todos los enlaces, incluyendo el que ya no existe,
+            // pero el bucle funciona correctamente con los 4 enlaces restantes.
+            const links = document.querySelectorAll('.links-grid a'); 
+            
+            // Función para formatear el número (e.g., 2,745)
+            function formatViews(num) {
+                // Usamos toLocaleString para añadir la coma automáticamente
+                return num.toLocaleString('es-ES'); 
+            }
+
+            // Inicializar el texto del contador
+            viewCountElement.textContent = formatViews(views);
+
+            links.forEach(link => {
+                link.addEventListener('click', function(event) {
+                    const targetUrl = this.href;
+
+                    // Si el enlace es el botón de estadísticas (#) o similar, no inicia el loader ni el contador.
+                    if (targetUrl.endsWith('#')) {
+                        event.preventDefault(); 
+                        return; 
+                    }
+                    
+                    // Previene la redirección inmediata para otros enlaces
+                    event.preventDefault(); 
+                    
+                    const loader = document.getElementById('loader-screen');
+                    
+                    // Lógica para AUMENTAR EL CONTADOR (Simulación)
+                    views++;
+                    viewCountElement.textContent = formatViews(views);
+                    
+                    // Muestra el loader
+                    loader.style.display = 'flex';
+                    loader.classList.add('active'); 
+    
+                    // Espera 1.5 segundos y luego redirige
+                    setTimeout(() => {
+                        window.open(targetUrl, '_blank'); // Abre el enlace en una nueva pestaña
+                        
+                        // Oculta el loader de nuevo
+                        loader.classList.remove('active');
+                        loader.style.display = 'none';
+    
+                    }, delayTime); 
+                });
+            });
+        });
+    </script>
+    
+</body>
+</html>
