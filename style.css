@@ -1,0 +1,342 @@
+/* Variables de color para fácil edición */
+:root {
+    --bg-start: #2a0038; /* Morado oscuro */
+    --bg-end: #000a20;   /* Azul muy oscuro */
+    --neon-blue: #00ffff;
+    --neon-pink: #ff00ff;
+    --neon-green: #00ff00;
+    --text-light: #e0e0e0;
+    --panel-bg: rgba(30, 0, 40, 0.85); /* Panel semitransparente oscuro */
+    --button-shadow: rgba(0, 0, 0, 0.6);
+}
+
+/* ================== ANIMACIONES CLAVE ================== */
+
+@keyframes backgroundGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue); }
+    50% { box-shadow: 0 0 15px var(--neon-blue), 0 0 30px var(--neon-pink); }
+    100% { box-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue); }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes pixelScroll {
+    from { background-position: 0 0; }
+    to { background-position: 16px 16px; }
+}
+
+@keyframes blinkText {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Animación de los puntos suspensivos */
+@keyframes dots {
+    0% { content: ". "; }
+    25% { content: ". "; }
+    50% { content: ".. "; }
+    75% { content: "..."; }
+    100% { content: ". "; }
+}
+
+/* ================== PANTALLA DE CARGA (LOADER) ================== */
+
+#loader-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-start); 
+    z-index: 9999; 
+    display: none; 
+    justify-content: center;
+    align-items: center;
+    opacity: 0; 
+    transition: opacity 0.3s ease-out; 
+    flex-direction: column;
+}
+
+#loader-screen.active {
+    display: flex;
+    opacity: 1;
+}
+
+.loader-content p {
+    font-family: 'Press Start 2P', cursive;
+    color: var(--neon-green);
+    font-size: 1.1em;
+    margin-top: 15px;
+    animation: pulseGlow 1.5s infinite alternate; 
+}
+
+/* Aplicación de la animación de puntos */
+.loading-dots::after {
+    content: "."; 
+    display: inline-block;
+    width: 20px; 
+    overflow: hidden;
+    animation: dots 1.5s steps(4) infinite;
+}
+
+/* Spinner animado */
+.loader-spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba(255, 255, 255, 0.3);
+    border-top-color: var(--neon-blue);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* ================== ESTILOS GLOBALES Y FONDO ================== */
+
+body {
+    background: linear-gradient(-45deg, var(--bg-start), var(--bg-end));
+    background-size: 400% 400%;
+    animation: backgroundGradient 15s ease infinite;
+    color: var(--text-light);
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    overflow: hidden; 
+    position: relative; 
+}
+
+/* Overlay de píxeles */
+.pixel-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><rect width="8" height="8" fill="rgba(0,255,255,0.05)" /><rect x="8" y="8" width="8" height="8" fill="rgba(0,255,255,0.05)" /></svg>');
+    background-repeat: repeat;
+    pointer-events: none;
+    opacity: 0.6; 
+    animation: pixelScroll 60s linear infinite; 
+}
+
+/* Contenedor principal */
+.container {
+    max-width: 480px; 
+    width: 100%;
+    text-align: center;
+    background-color: var(--panel-bg);
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px var(--button-shadow);
+    position: relative;
+    z-index: 10; 
+    border: 3px solid var(--neon-blue); 
+    animation: fadeInScale 0.8s ease-out forwards;
+}
+
+/* Retrasos progresivos para animaciones de carga del contenido */
+.profile-img.animate-avatar { animation-delay: 0.4s; }
+h1.animate-text { animation: fadeInScale 0.8s ease-out forwards; opacity: 0; animation-delay: 0.6s; }
+p.animate-text { animation: fadeInScale 0.8s ease-out forwards; opacity: 0; animation-delay: 0.8s; }
+
+.links-grid a:nth-child(1).animate-btn { animation-delay: 1.0s; }
+.links-grid a:nth-child(2).animate-btn { animation-delay: 1.2s; }
+.links-grid a:nth-child(3).animate-btn { animation-delay: 1.4s; }
+.links-grid a:nth-child(4).animate-btn { animation-delay: 1.6s; }
+
+
+/* Imagen de perfil */
+.profile-img {
+    width: 140px; 
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 25px;
+    border: 5px solid var(--neon-green); 
+    animation: pulseGlow 3s infinite alternate; 
+    box-shadow: 0 0 15px var(--neon-green), 0 0 30px var(--neon-pink);
+}
+
+/* Título y Texto */
+h1 {
+    font-family: 'Press Start 2P', cursive; 
+    font-size: 2em; 
+    margin-bottom: 8px;
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.7); 
+}
+
+p {
+    font-size: 1.1em;
+    margin-bottom: 40px;
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+.links-grid {
+    display: grid;
+    gap: 18px; 
+}
+
+/* ================== ESTILOS DE BOTONES ================== */
+
+.link-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 25px;
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 800;
+    border-radius: 10px;
+    transition: all 0.25s ease-out;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 1.05em;
+    border: 2px solid transparent; 
+    box-shadow: 0 6px 20px var(--button-shadow); 
+    position: relative;
+    overflow: hidden; 
+}
+
+.link-btn i {
+    margin-right: 10px; 
+    font-size: 1.3em;
+}
+
+/* Efecto de Brillo (Swipe) al Pasar el Ratón */
+.link-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: all 0.4s ease;
+    z-index: 1;
+}
+
+.link-btn:hover::before {
+    left: 100%;
+}
+
+.link-btn:hover {
+    transform: translateY(-5px) scale(1.02); 
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 25px var(--neon-pink); 
+    border-color: var(--neon-green); 
+}
+
+/* Colores de Plataformas */
+.youtube {
+    background-color: #ff0000;
+    box-shadow: 0 6px 20px rgba(255, 0, 0, 0.4);
+}
+.youtube:hover {
+    box-shadow: 0 12px 30px rgba(255, 0, 0, 0.6), 0 0 25px #ff0000;
+}
+
+.twitch {
+    background-color: #9146ff;
+    box-shadow: 0 6px 20px rgba(145, 70, 255, 0.4);
+}
+.twitch:hover {
+    box-shadow: 0 12px 30px rgba(145, 70, 255, 0.6), 0 0 25px #9146ff;
+}
+
+.tiktok {
+    background-color: #00f2ea;
+    color: #121212;
+    box-shadow: 0 6px 20px rgba(0, 242, 234, 0.4);
+}
+.tiktok:hover {
+    box-shadow: 0 12px 30px rgba(0, 242, 234, 0.6), 0 0 25px #00f2ea;
+}
+
+.instagram {
+    background-image: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+    box-shadow: 0 6px 20px rgba(220, 39, 67, 0.4);
+}
+.instagram:hover {
+    box-shadow: 0 12px 30px rgba(220, 39, 67, 0.6), 0 0 25px #e6683c;
+}
+
+/* Crédito de Pie de Página */
+.footer-credit {
+    margin-top: 30px;
+    font-size: 0.8em;
+    color: rgba(0, 255, 255, 0.7); 
+    font-weight: 400;
+    text-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+    font-family: 'Poppins', sans-serif;
+    animation: blinkText 5s linear infinite;
+}
+
+/* ================================================= */
+/* 📱 RESPONSIVE DESIGN (Media Queries para Móviles) */
+/* ================================================= */
+
+@media (max-width: 600px) {
+    
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        max-width: 95%; 
+        padding: 25px 20px;
+    }
+
+    h1 {
+        font-size: 1.5em; 
+    }
+
+    p {
+        font-size: 0.95em;
+        margin-bottom: 30px;
+    }
+
+    .profile-img {
+        width: 100px;
+        height: 100px;
+        border-width: 4px; 
+    }
+
+    .link-btn {
+        padding: 15px 20px; 
+        font-size: 0.9em;
+        letter-spacing: 1px;
+    }
+    
+    .link-btn i {
+        font-size: 1.1em;
+    }
+
+    .footer-credit {
+        font-size: 0.75em;
+    }
+}
